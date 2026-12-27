@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102f29">
+<title>Ruang Keuangan — Alif</title>
+<style>
+:root{--bg:#f3f6f3;--surface:#fff;--ink:#19352d;--muted:#78877f;--line:#e5ece6;--green:#176b4b;--green-dark:#102f29;--mint:#e8f3ec;--red:#b94c4c;--red-bg:#fff0ef;--gold:#a17a2c;--shadow:0 12px 34px rgba(26,61,44,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}
+#loginScreen{min-height:100dvh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 80% 10%,#28634c 0,transparent 34%),linear-gradient(145deg,#102f29,#174b39);color:white}
+.login-card{width:min(100%,410px);background:#fff;color:var(--ink);border-radius:25px;padding:28px;box-shadow:0 25px 80px #061b1470}
+.logo{width:46px;height:46px;border-radius:15px;background:var(--mint);display:grid;place-items:center;color:var(--green);font-size:23px;margin-bottom:18px}
+.login-card h1{font-size:25px;margin:0 0 5px}.login-card p{color:var(--muted);margin:0 0 20px}
+.login-card label{display:block;font-size:13px;font-weight:700;margin:12px 0 6px}
+.login-card input{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;outline:none}
+.login-card input:focus,.field input:focus,.field select:focus,.field textarea:focus{border-color:#4d9975;box-shadow:0 0 0 3px #dcefe3}
+.btn{padding:11px 15px;border-radius:12px;font-weight:750;transition:transform .15s,filter .15s}.btn:active{transform:scale(.98)}.btn-primary{background:var(--green);color:white}.btn-soft{background:var(--mint);color:var(--green)}.btn-ghost{background:#f1f4f1;color:var(--ink)}.btn-danger{background:var(--red-bg);color:var(--red)}
+.login-card .btn{width:100%;margin-top:17px;padding:13px}.hint{font-size:12px;color:var(--muted);margin-top:14px}
+#app{min-height:100vh}.topbar{background:var(--green-dark);color:#fff;padding:15px 22px;position:sticky;top:0;z-index:10;box-shadow:0 5px 18px #102f291c}
+.top-inner{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.routebar{max-width:1120px;margin:8px auto 0;padding:0 2px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:#d5e8dc}.routecrumb{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.routecrumb .current{background:#ffffff20;border:1px solid #ffffff30;border-radius:20px;padding:4px 9px;color:#fff}.routeback{background:transparent!important;border:1px solid #ffffff45!important;color:#fff!important;padding:5px 9px!important;border-radius:9px!important;font-size:11px!important}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}.brand-mark{width:34px;height:34px;border-radius:11px;background:#dff0e5;color:var(--green);display:grid;place-items:center}
+.top-actions{display:flex;align-items:center;gap:8px}.top-actions button{background:#ffffff18;color:#fff;padding:9px 12px;border-radius:10px;font-size:13px}
+.layout{max-width:1120px;margin:26px auto;padding:0 18px 50px;display:grid;grid-template-columns:218px minmax(0,1fr);gap:22px}
+.sidebar{align-self:start;position:sticky;top:84px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow)}
+.nav-label{font-size:10px;letter-spacing:1.2px;color:#9aa79f;font-weight:800;padding:9px 10px 6px}
+.nav-btn{width:100%;display:flex;align-items:center;gap:11px;text-align:left;padding:11px 12px;border-radius:11px;background:transparent;color:#607168;font-weight:650;margin:2px 0}
+.nav-btn .ico{width:20px;text-align:center;font-size:16px}.nav-btn.active{background:var(--mint);color:var(--green)}
+.sidebar-note{margin:16px 5px 4px;padding:12px;background:#f7f9f7;border-radius:12px;color:var(--muted);font-size:12px}
+main{min-width:0}.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin:2px 0 20px}.welcome h1{font-size:27px;line-height:1.2;margin:0 0 5px;letter-spacing:-.7px}.welcome p{margin:0;color:var(--muted)}.today-pill{white-space:nowrap;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:17px;box-shadow:var(--shadow)}
+.metric{position:relative;overflow:hidden}.metric:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;background:var(--mint);right:-32px;top:-35px;opacity:.7}
+.metric .label{font-size:12px;color:var(--muted);position:relative;z-index:1}.metric strong{display:block;font-size:23px;letter-spacing:-.6px;margin:7px 0 2px;position:relative;z-index:1}.metric .caption{font-size:11px;color:var(--muted)}
+.metric .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#32936a;margin-right:5px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:23px 0 11px}.section-head h2{font-size:17px;margin:0}.section-head small{color:var(--muted)}
+.dashboard-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:13px;margin-top:14px}
+.quick-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quick{padding:14px;border-radius:14px;border:1px solid var(--line);background:#fff;text-align:left;color:var(--ink)}.quick b{display:block;margin-top:7px}.quick span{font-size:12px;color:var(--muted)}
+.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.list-row:last-child{border-bottom:0}.list-row .desc{min-width:0}.list-row b{display:block;font-size:13px}.list-row small{color:var(--muted);font-size:11px}.money{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.out{color:var(--red)}.in{color:var(--green)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.field{margin:9px 0}.field.full{grid-column:1/-1}.field label{display:block;font-size:12px;font-weight:750;margin:0 0 6px}.field input,.field select,.field textarea{width:100%;border:1px solid #dce6de;border-radius:11px;padding:11px 12px;background:white;color:var(--ink);outline:none}.field textarea{min-height:76px;resize:vertical}.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.notice{font-size:12px;background:#fff8e8;color:#785e25;border-radius:12px;padding:11px 13px;margin-top:13px}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.month-title{font-weight:800;font-size:18px}.calendar-nav{display:flex;gap:7px}.calendar-nav button{background:#f0f5f1;color:var(--green);border-radius:10px;padding:8px 12px;font-weight:800}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.weekday{text-align:center;color:var(--muted);font-size:11px;font-weight:800;padding:6px 0}.day{min-height:74px;border:1px solid var(--line);border-radius:12px;background:#fff;padding:7px;text-align:left;color:var(--ink);position:relative}.day.muted-day{opacity:.38}.day.today{border:2px solid var(--green);background:#f2faf4}.day.selected{background:var(--mint);border-color:#73a98a}.day .num{font-size:12px;font-weight:800}.day .sum{display:block;font-size:9px;margin-top:6px;color:var(--red);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.day .income{display:block;font-size:9px;color:var(--green);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:610px;font-size:13px}th,td{padding:11px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:11px;color:var(--muted);font-weight:800}td small{display:block;color:var(--muted);font-size:11px}.empty{text-align:center;color:var(--muted);padding:24px 10px;font-size:13px}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.toolbar select{padding:9px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.settings-row{padding:14px 0;border-bottom:1px solid var(--line)}.settings-row:last-child{border:0}.settings-row b{display:block}.settings-row small{color:var(--muted)}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#173c30;color:white;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:30;font-size:13px}.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-nav{display:none}
+@media(max-width:800px){.layout{grid-template-columns:1fr;margin-top:17px}.sidebar{display:none}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:15;padding:7px 5px calc(7px + env(safe-area-inset-bottom));justify-content:space-around}.mobile-nav button{background:transparent;color:var(--muted);font-size:10px;padding:5px 7px;display:grid;gap:2px;justify-items:center}.mobile-nav button.active{color:var(--green);font-weight:800}.mobile-nav span{font-size:18px}.layout{padding-bottom:90px}.dashboard-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.topbar{padding:12px 15px}.layout{padding-left:13px;padding-right:13px}.welcome{display:block}.today-pill{display:inline-block;margin-top:12px}.welcome h1{font-size:24px}.cards{grid-template-columns:1fr 1fr}.metric:last-child{grid-column:1/-1}.metric strong{font-size:20px}.card{padding:14px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.day{min-height:57px;padding:5px;border-radius:9px}.day .sum,.day .income{font-size:8px}.calendar{gap:3px}.weekday{font-size:10px}.month-title{font-size:15px}.top-actions button{font-size:11px;padding:8px}.brand{font-size:14px}}
+</style>
+</head>
+<body>
+<section id="loginScreen">
+ <div class="login-card">
+  <div class="logo">✦</div>
+  <h1>Ruang Keuangan</h1>
+  <p id="loginMessage">Masuk menggunakan akun Google untuk membuka ruang keuangan pribadimu.</p>
+  <button class="btn btn-primary" id="googleLogin" type="button">Masuk dengan Google</button>
+  <div class="hint" id="loginHint">Setiap akun memiliki catatan keuangan pribadi yang terpisah dan tersimpan di cloud.</div>
+  <div class="hint">Jangan gunakan perangkat umum tanpa keluar dari akun setelah selesai.</div>
+ </div>
+</section>
+<div id="app" class="hidden">
+ <header class="topbar"><div class="top-inner">
+  <div class="brand"><div class="brand-mark">✦</div> Ruang Keuangan</div>
+  <div class="top-actions"><span id="accountLabel" style="font-size:12px;color:#d5e8dc"></span><button id="shareBtn" type="button">↗ Simpan link</button><button id="lockBtn" type="button">Keluar</button></div>
+ </div><div class="routebar"><div class="routecrumb"><span>Bagian 1 · Kunci</span><span>›</span><span class="current" id="routeCurrent">Bagian 2 · Beranda terbuka</span></div><button class="routeback" id="routeLock" type="button">← Kembali ke Bagian 1 (Kunci)</button></div></header>
+ <div class="layout">
+  <aside class="sidebar">
+   <div class="nav-label">MENU UTAMA</div>
+   <button class="nav-btn active" data-page="home"><span class="ico">⌂</span>Beranda</button>
+   <button class="nav-btn" data-page="transactions"><span class="ico">↕</span>Transaksi</button>
+   <button class="nav-btn" data-page="calendar"><span class="ico">▦</span>Kalender</button>
+   <button class="nav-btn" data-page="balances"><span class="ico">◫</span>Saldo & aset</button>
+   <div class="nav-label">LAINNYA</div>
+   <button class="nav-btn" data-page="settings"><span class="ico">⚙</span>Pengaturan</button>
+   <div class="sidebar-note">Sedikit demi sedikit, keuangan lebih terarah. Catat apa adanya, tanpa menghakimi diri sendiri.</div>
+  </aside>
+  <main>
+   <section id="page-home" class="page active">
+    <div class="welcome"><div><h1 id="greeting">Halo, Alif 👋</h1><p>Ini ringkasan perjalanan keuanganmu.</p></div><div class="today-pill" id="todayLabel">Memuat tanggal…</div></div>
+    <div class="cards">
+     <div class="card metric"><div class="label">Uang fleksibel</div><strong id="homeFlex">Rp0</strong><div class="caption"><span class="dot"></span>Saldo tersedia</div></div>
+     <div class="card metric"><div class="label">Dana darurat</div><strong id="homeEmergency">Rp0</strong><div class="caption"><span class="dot"></span>Saldo tersedia</div></div>
+     <div class="card metric"><div class="label">Reksa dana pribadi</div><strong id="homeInvestment">Rp401.000</strong><div class="caption">Dicatat terpisah dari kas</div></div>
+    </div>
+    <div class="dashboard-grid">
+     <div class="card">
+      <div class="section-head" style="margin:0 0 10px"><h2>Akses cepat</h2></div>
+      <div class="quick-actions">
+       <button class="quick" data-go="transactions"><span>＋ Catat</span><b>Transaksi baru</b><span>Pengeluaran atau uang masuk</span></button>
+       <button class="quick" data-go="calendar"><span>▦ Lihat</span><b>Kalender</b><span>Riwayat berdasarkan tanggal</span></button>
+      </div>
+     </div>
+     <div class="card">
+      <div class="section-head" style="margin:0 0 10px"><h2>Ringkasan kas</h2></div>
+      <div class="list-row"><div class="desc"><b>Total uang tunai tercatat</b><small>Fleksibel + darurat</small></div><strong class="money" id="homeCash">Rp0</strong></div>
+      <div class="list-row"><div class="desc"><b>Total aset tercatat</b><small>Kas + reksa dana pribadi</small></div><strong class="money" id="homeAssets">Rp401.000</strong></div>
+     </div>
+    </div>
+    <div class="section-head"><h2>Transaksi terbaru</h2><button class="btn btn-soft" data-go="transactions">Lihat semua</button></div>
+    <div class="card" id="recentList"></div>
+   </section>
+
+   <section id="page-transactions" class="page">
+    <div class="welcome"><div><h1>Transaksi</h1><p>Catat uang masuk dan keluar dengan rinci.</p></div></div>
+    <div class="card">
+     <h2 style="font-size:17px;margin:0 0 8px">Tambah transaksi</h2>
+     <form id="transactionForm">
+      <div class="form-grid">
+       <div class="field"><label for="account">Sumber dana</label><select id="account"><option value="flex">Uang fleksibel</option><option value="emergency">Dana darurat</option></select></div>
+       <div class="field"><label for="type">Jenis transaksi</label><select id="type"><option value="out">Pengeluaran</option><option value="in">Uang masuk / isi saldo</option></select></div>
+       <div class="field"><label for="amount">Jumlah (Rp)</label><input id="amount" type="number" min="1" step="1" placeholder="Contoh: 15000" required></div>
+       <div class="field"><label for="category">Kategori / digunakan untuk</label><input id="category" maxlength="70" placeholder="Makan, transportasi, kuliah…" required></div>
+       <div class="field"><label for="date">Tanggal transaksi</label><input id="date" type="date" required></div>
+       <div class="field"><label for="note">Catatan tambahan</label><input id="note" maxlength="180" placeholder="Opsional"></div>
+      </div>
+      <div class="form-actions"><button class="btn btn-primary" type="submit">Simpan transaksi</button><button class="btn btn-ghost" type="reset">Bersihkan</button></div>
+     </form>
+     <div class="notice">Saldo dicek otomatis. Pengeluaran yang melebihi saldo tidak akan disimpan.</div>
+    </div>
+    <div class="section-head"><h2>Riwayat transaksi</h2></div>
+    <div class="card">
+     <div class="toolbar"><span class="muted" style="font-size:12px">Semua catatanmu</span><select id="filter"><option value="all">Semua transaksi</option><option value="flex">Uang fleksibel</option><option value="emergency">Dana darurat</option><option value="out">Pengeluaran</option><option value="in">Uang masuk</option></select></div>
+     <div class="table-wrap"><table><thead><tr><th>Tanggal</th><th>Sumber</th><th>Jenis</th><th>Keperluan</th><th>Jumlah</th><th>Aksi</th></tr></thead><tbody id="history"></tbody></table></div><div id="historyEmpty" class="empty">Belum ada transaksi.</div>
+    </div>
+   </section>
+
+   <section id="page-calendar" class="page">
+    <div class="welcome"><div><h1>Kalender keuangan</h1><p>Pilih tanggal untuk melihat transaksi pada hari itu.</p></div></div>
+    <div class="card">
+     <div class="calendar-head"><button class="btn btn-soft" id="todayBtn">Hari ini</button><div class="month-title" id="monthTitle"></div><div class="calendar-nav"><button id="prevMonth" aria-label="Bulan sebelumnya">‹</button><button id="nextMonth" aria-label="Bulan berikutnya">›</button></div></div>
+     <div class="calendar" id="calendarGrid"></div>
+    </div>
+    <div class="section-head"><h2 id="selectedDateTitle">Transaksi tanggal ini</h2></div>
+    <div class="card" id="dayTransactions"><div class="empty">Pilih tanggal di kalender.</div></div>
+   </section>
+
+   <section id="page-balances" class="page">
+    <div class="welcome"><div><h1>Saldo & aset</h1><p>Periksa posisi keuangan yang tercatat.</p></div></div>
+    <div class="cards">
+     <div class="card metric"><div class="label">Uang fleksibel</div><strong id="balanceFlex">Rp0</strong><div class="caption">Saldo tersedia</div></div>
+     <div class="card metric"><div class="label">Dana darurat</div><strong id="balanceEmergency">Rp0</strong><div class="caption">Saldo tersedia</div></div>
+     <div class="card metric"><div class="label">Reksa dana pribadi</div><strong id="balanceInvestment">Rp401.000</strong><div class="caption">Nilai terakhir yang dicatat</div></div>
+    </div>
+    <div class="card" style="margin-top:14px">
+     <div class="list-row"><div class="desc"><b>Total kas</b><small>Uang fleksibel + dana darurat</small></div><strong class="money" id="cashTotal">Rp0</strong></div>
+     <div class="list-row"><div class="desc"><b>Total aset tercatat</b><small>Kas + reksa dana pribadi</small></div><strong class="money" id="assetTotal">Rp401.000</strong></div>
+     <div class="field" style="margin-top:18px"><label for="investmentInput">Perbarui nilai reksa dana pribadi (Rp)</label><input id="investmentInput" type="number" min="0" step="1" value="401000"></div>
+     <button class="btn btn-primary" id="saveInvestment" type="button">Simpan nilai reksa dana</button>
+     <div class="notice">Reksa dana gabungan Rp502.000 sebelumnya terdiri dari Rp401.000 milikmu dan Rp101.000 milik pasangan. Aplikasi ini hanya memasukkan bagian pribadimu.</div>
+    </div>
+   </section>
+
+   <section id="page-settings" class="page">
+    <div class="welcome"><div><h1>Pengaturan</h1><p>Atur akses dan cadangan catatanmu.</p></div></div>
+    <div class="card">
+     <div class="settings-row"><b>Simpan atau bagikan link aplikasi</b><small>Website ini berjalan melalui HTTPS. Simpan alamat GitHub Pages sebagai bookmark untuk membukanya kembali.</small><div class="form-actions"><button class="btn btn-soft" id="settingsShare">Simpan link</button><button class="btn btn-ghost" id="copyLink">Salin alamat halaman</button></div></div>
+     <div class="settings-row"><b>Unduh cadangan transaksi</b><small>Ekspor semua riwayat ke file CSV.</small><div class="form-actions"><button class="btn btn-soft" id="exportCsv">Unduh CSV</button><button class="btn btn-ghost" id="backupJson">Cadangan lengkap (JSON)</button></div></div>
+     
+     <div class="settings-row"><b>Kunci aplikasi</b><small>Kembali ke layar masuk.</small><div class="form-actions"><button class="btn btn-ghost" id="settingsLock">Kunci sekarang</button></div></div>
+     <div class="settings-row"><b>Hapus seluruh data</b><small>Tindakan ini menghapus saldo kas dan riwayat transaksi dari browser ini.</small><div class="form-actions"><button class="btn btn-danger" id="resetData">Reset data aplikasi</button></div></div>
+    </div>
+   </section>
+  </main>
+ </div>
+ <nav class="mobile-nav">
+  <button class="active" data-page="home"><span>⌂</span>Beranda</button><button data-page="transactions"><span>↕</span>Transaksi</button><button data-page="calendar"><span>▦</span>Kalender</button><button data-page="balances"><span>◫</span>Saldo</button><button data-page="settings"><span>⚙</span>Setelan</button>
+ </nav>
+</div>
+<div class="toast" id="toast"></div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+// Isi dari Firebase Console > Project settings > Your apps.
+const firebaseConfig = {
+  apiKey: "GANTI_DENGAN_FIREBASE_API_KEY",
+  authDomain: "GANTI_DENGAN_PROJECT_ID.firebaseapp.com",
+  projectId: "GANTI_DENGAN_PROJECT_ID",
+  appId: "GANTI_DENGAN_FIREBASE_APP_ID"
+};
+// Setelah login pertama, salin UID akun Google Alif dari Firebase Authentication ke sini.
+const OWNER_UID = "ISI_UID_GOOGLE_ALIF_DI_SINI";
+const configReady = !Object.values(firebaseConfig).some(v => String(v).includes("GANTI_DENGAN"));
+let auth=null, db=null, currentUser=null, cloudReady=false, saveTimer=null;
+if(configReady){ const fb=initializeApp(firebaseConfig); auth=getAuth(fb); db=getFirestore(fb); }
+const provider = new GoogleAuthProvider();
+provider.setCustomParameters({prompt:"select_account"});
+
+const KEY='ruang-keuangan-alif-cloud-cache-v1';
+const initial={flex:0,emergency:0,investment:0,transactions:[]};
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))||structuredClone(initial)}catch(e){state=structuredClone(initial)}
+state.flex=Number(state.flex)||0;state.emergency=Number(state.emergency)||0;state.investment=Number(state.investment??401000);state.transactions=Array.isArray(state.transactions)?state.transactions:[];
+let selectedDate=localDate(new Date()), viewYear=new Date().getFullYear(),viewMonth=new Date().getMonth();
+const $=id=>document.getElementById(id);
+function localDate(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`}
+function parseDate(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function fmtDate(s,opt={day:'numeric',month:'long',year:'numeric'}){return new Intl.DateTimeFormat('id-ID',opt).format(parseDate(s))}
+function money(n){return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n)}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));renderAll();if(currentUser && cloudReady){clearTimeout(saveTimer);saveTimer=setTimeout(()=>saveCloud().catch(e=>toast('Gagal menyimpan ke cloud: '+e.message)),350)}}
+async function saveCloud(){if(!currentUser||!db)return;const ref=doc(db,'users',currentUser.uid,'private','finance');await setDoc(ref,{state,updatedAt:serverTimestamp()});}
+async function loadCloud(user){const ref=doc(db,'users',user.uid,'private','finance');const snap=await getDoc(ref);if(snap.exists() && snap.data().state){state=snap.data().state;state.flex=Number(state.flex)||0;state.emergency=Number(state.emergency)||0;state.investment=Number(state.investment??0);state.transactions=Array.isArray(state.transactions)?state.transactions:[];if(user.uid===OWNER_UID&&state.transactions.length===0&&state.flex===0&&state.emergency===0){try{const legacy=JSON.parse(localStorage.getItem('ruang-keuangan-alif-v2')||'null');if(legacy&&Array.isArray(legacy.transactions)&&(legacy.transactions.length||legacy.flex||legacy.emergency||legacy.investment)){state={...state,...legacy};state.flex=Number(state.flex)||0;state.emergency=Number(state.emergency)||0;state.investment=Number(state.investment??401000);state.transactions=Array.isArray(state.transactions)?state.transactions:[];await setDoc(ref,{state,updatedAt:serverTimestamp()});}}catch(e){}}}else{state=structuredClone(initial);if(user.uid===OWNER_UID){state.investment=401000;try{const legacy=JSON.parse(localStorage.getItem('ruang-keuangan-alif-v2')||'null');if(legacy&&Array.isArray(legacy.transactions)){state={...state,...legacy};state.flex=Number(state.flex)||0;state.emergency=Number(state.emergency)||0;state.investment=Number(state.investment??401000);state.transactions=Array.isArray(state.transactions)?state.transactions:[];}}catch(e){}}await setDoc(ref,{state,updatedAt:serverTimestamp()});}localStorage.setItem(KEY,JSON.stringify(state));cloudReady=true;renderAll();}
+
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2300)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(page){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id==='page-'+page));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const names={home:'Beranda',transactions:'Transaksi',calendar:'Kalender',balances:'Saldo & aset',settings:'Pengaturan'};if($('routeCurrent'))$('routeCurrent').textContent='Bagian 2 · '+(names[page]||'Ruang Keuangan')+' terbuka';window.scrollTo({top:0,behavior:'smooth'});if(page==='calendar')renderCalendar()}
+function go(page,addHistory=true){if(addHistory&&sessionStorage.getItem('ruang-keuangan-open')==='1')history.pushState({stage:'app',page},'', '#bagian-2/'+page);showPage(page)}
+function showLock(fromBack=false){sessionStorage.removeItem('ruang-keuangan-open');$('app').classList.add('hidden');$('loginScreen').classList.remove('hidden');if(!fromBack)history.replaceState({stage:'lock'},'', '#bagian-1')}
+window.addEventListener('popstate',e=>{const st=e.state||{};if(st.stage==='app'&&sessionStorage.getItem('ruang-keuangan-open')==='1'){$('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');showPage(st.page||'home')}else{if(auth)signOut(auth);else showLock(true);history.replaceState({stage:'lock'},'', '#bagian-1')}});
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+function renderHeader(){const now=new Date();$('todayLabel').textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}).format(now);const h=now.getHours(),g=h<11?'Selamat pagi':h<15?'Selamat siang':h<18?'Selamat sore':'Selamat malam';const name=currentUser?.displayName?.trim()||'Pengunjung';const owner=currentUser&&OWNER_UID!=='ISI_UID_GOOGLE_ALIF_DI_SINI'&&currentUser.uid===OWNER_UID;$('greeting').textContent=g+', '+name+' 👋'+(owner?' · Website milikmu':'');$('accountLabel').textContent=name;}
+function renderBalances(){
+ const cash=state.flex+state.emergency,total=cash+state.investment;
+ ['homeFlex','balanceFlex'].forEach(id=>$(id).textContent=money(state.flex));
+ ['homeEmergency','balanceEmergency'].forEach(id=>$(id).textContent=money(state.emergency));
+ ['homeInvestment','balanceInvestment'].forEach(id=>$(id).textContent=money(state.investment));
+ $('homeCash').textContent=money(cash);$('homeAssets').textContent=money(total);$('cashTotal').textContent=money(cash);$('assetTotal').textContent=money(total);
+ $('investmentInput').value=state.investment;
+}
+function txRow(t,withDelete=false){return `<div class="list-row"><div class="desc"><b>${esc(t.category)}</b><small>${fmtDate(t.date,{day:'numeric',month:'short',year:'numeric'})} · ${t.account==='flex'?'Fleksibel':'Dana darurat'}${t.note?' · '+esc(t.note):''}</small></div><span class="money ${t.type==='out'?'out':'in'}">${t.type==='out'?'−':'+'}${money(t.amount)}</span>${withDelete?`<button class="btn btn-danger" style="padding:6px 9px" onclick="removeTx('${t.id}')">Hapus</button>`:''}</div>`}
+function renderRecent(){$('recentList').innerHTML=state.transactions.length?state.transactions.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id)).slice(0,5).map(t=>txRow(t)).join(''):'<div class="empty">Belum ada transaksi. Mulai dengan mencatat pengeluaran atau uang masuk.</div>'}
+function renderHistory(){
+ const f=$('filter').value,rows=state.transactions.filter(t=>f==='all'||t.account===f||t.type===f).slice().sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+ $('history').innerHTML=rows.map(t=>`<tr><td>${fmtDate(t.date,{day:'numeric',month:'short',year:'numeric'})}</td><td>${t.account==='flex'?'Fleksibel':'Dana darurat'}</td><td>${t.type==='out'?'Pengeluaran':'Uang masuk'}</td><td><b>${esc(t.category)}</b>${t.note?'<small>'+esc(t.note)+'</small>':''}</td><td class="money ${t.type==='out'?'out':'in'}">${t.type==='out'?'−':'+'}${money(t.amount)}</td><td><button class="btn btn-danger" style="padding:6px 9px" onclick="removeTx('${t.id}')">Hapus</button></td></tr>`).join('');
+ $('historyEmpty').style.display=rows.length?'none':'block';
+}
+function renderCalendar(){
+ const first=new Date(viewYear,viewMonth,1),last=new Date(viewYear,viewMonth+1,0);
+ $('monthTitle').textContent=new Intl.DateTimeFormat('id-ID',{month:'long',year:'numeric'}).format(first);
+ const days=['Min','Sen','Sel','Rab','Kam','Jum','Sab'];let html=days.map(d=>`<div class="weekday">${d}</div>`).join('');
+ const offset=first.getDay(),prevLast=new Date(viewYear,viewMonth,0).getDate(),today=localDate(new Date());
+ for(let i=0;i<42;i++){
+  let dateObj,other=false;
+  if(i<offset){dateObj=new Date(viewYear,viewMonth-1,prevLast-offset+i+1);other=true}
+  else if(i>=offset+last.getDate()){dateObj=new Date(viewYear,viewMonth+1,i-offset-last.getDate()+1);other=true}
+  else dateObj=new Date(viewYear,viewMonth,i-offset+1);
+  const key=localDate(dateObj),items=state.transactions.filter(t=>t.date===key),out=items.filter(t=>t.type==='out').reduce((s,t)=>s+t.amount,0),inc=items.filter(t=>t.type==='in').reduce((s,t)=>s+t.amount,0);
+  html+=`<button class="day ${other?'muted-day':''} ${key===today?'today':''} ${key===selectedDate?'selected':''}" data-date="${key}"><span class="num">${dateObj.getDate()}</span>${out?`<span class="sum">−${compact(out)}</span>`:''}${inc?`<span class="income">+${compact(inc)}</span>`:''}</button>`;
+ }
+ $('calendarGrid').innerHTML=html;
+ $('calendarGrid').querySelectorAll('[data-date]').forEach(b=>b.addEventListener('click',()=>{selectedDate=b.dataset.date;const d=parseDate(selectedDate);viewYear=d.getFullYear();viewMonth=d.getMonth();renderCalendar();renderDayTransactions()}));
+ renderDayTransactions();
+}
+function compact(n){return n>=1000000?(n/1000000).toFixed(1)+'jt':n>=1000?Math.round(n/1000)+'rb':String(n)}
+function renderDayTransactions(){
+ $('selectedDateTitle').textContent='Transaksi · '+fmtDate(selectedDate,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const items=state.transactions.filter(t=>t.date===selectedDate).sort((a,b)=>a.id.localeCompare(b.id));
+ $('dayTransactions').innerHTML=items.length?items.map(t=>txRow(t,true)).join(''):'<div class="empty">Tidak ada transaksi pada tanggal ini.</div>';
+}
+$('prevMonth').addEventListener('click',()=>{viewMonth--;if(viewMonth<0){viewMonth=11;viewYear--}renderCalendar()});
+$('nextMonth').addEventListener('click',()=>{viewMonth++;if(viewMonth>11){viewMonth=0;viewYear++}renderCalendar()});
+$('todayBtn').addEventListener('click',()=>{const n=new Date();selectedDate=localDate(n);viewYear=n.getFullYear();viewMonth=n.getMonth();renderCalendar()});
+function renderAll(){renderBalances();renderRecent();renderHistory();if($('page-calendar').classList.contains('active'))renderCalendar();renderHeader()}
+$('transactionForm').addEventListener('submit',e=>{
+ e.preventDefault();const account=$('account').value,type=$('type').value,amount=Math.floor(Number($('amount').value)),category=$('category').value.trim(),date=$('date').value;
+ if(!Number.isFinite(amount)||amount<=0||!category||!date){toast('Lengkapi data transaksi terlebih dahulu.');return}
+ if(type==='out'&&amount>state[account]){toast('Saldo tidak cukup. Tersedia '+money(state[account]));return}
+ state[account]+=type==='in'?amount:-amount;
+ state.transactions.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),account,type,amount,category,date,note:$('note').value.trim()});
+ persist();$('transactionForm').reset();$('date').value=localDate(new Date());toast('Transaksi berhasil disimpan.');go('transactions');
+});
+window.removeTx=id=>{const t=state.transactions.find(x=>x.id===id);if(!t)return;if(!confirm('Hapus transaksi ini dan kembalikan saldo seperti sebelum transaksi?'))return;state[t.account]+=t.type==='out'?t.amount:-t.amount;state.transactions=state.transactions.filter(x=>x.id!==id);persist();toast('Transaksi dihapus dan saldo diperbarui.')};
+$('filter').addEventListener('change',renderHistory);
+$('saveInvestment').addEventListener('click',()=>{const v=Number($('investmentInput').value);if(!Number.isFinite(v)||v<0){toast('Masukkan nilai reksa dana yang valid.');return}state.investment=Math.floor(v);persist();toast('Nilai reksa dana diperbarui.')});
+function csvExport(){const rows=[['Tanggal','Sumber dana','Jenis','Kategori/keperluan','Jumlah','Catatan'],...state.transactions.map(t=>[t.date,t.account==='flex'?'Uang fleksibel':'Dana darurat',t.type==='out'?'Pengeluaran':'Uang masuk',t.category,t.amount,t.note])];const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');download('\ufeff'+csv,'riwayat-keuangan.csv','text/csv;charset=utf-8;')}
+function download(data,name,type){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('exportCsv').addEventListener('click',csvExport);
+$('backupJson').addEventListener('click',()=>download(JSON.stringify({state,exportedAt:new Date().toISOString()},null,2),'cadangan-keuangan.json','application/json'));
+function shareLink(){if(location.protocol==='https:'){if(navigator.share)navigator.share({title:'Ruang Keuangan',url:location.href}).catch(()=>{});else{navigator.clipboard?.writeText(location.href);toast('Alamat HTTPS siap dibagikan.')}}else toast('Website belum di-host HTTPS. Selesaikan pengaturan GitHub Pages terlebih dahulu.')}
+async function copyLink(){if(location.protocol==='https:'){await navigator.clipboard.writeText(location.href);toast('Alamat website HTTPS disalin.')}else toast('Website belum menggunakan HTTPS. Selesaikan pengaturan GitHub Pages terlebih dahulu.')}
+$('shareBtn').addEventListener('click',shareLink);$('settingsShare').addEventListener('click',shareLink);$('copyLink').addEventListener('click',copyLink);
+$('resetData').addEventListener('click',()=>{if(!confirm('Yakin menghapus seluruh transaksi dan mereset uang fleksibel serta dana darurat ke Rp0? Nilai reksa dana tetap Rp401.000.'))return;state.flex=0;state.emergency=0;state.transactions=[];persist();toast('Riwayat dan saldo kas direset.')});
+function lock(){if(auth)signOut(auth);else showLock(false)}
+$('lockBtn').addEventListener('click',lock);$('routeLock').addEventListener('click',lock);$('settingsLock').addEventListener('click',lock);
+$('googleLogin').addEventListener('click',async()=>{if(!configReady){$('loginMessage').textContent='Firebase belum dikonfigurasi. Ikuti README di paket website terlebih dahulu.';return}try{await signInWithPopup(auth,provider)}catch(e){$('loginMessage').textContent='Login Google gagal: '+e.message}});
+$('date').value=localDate(new Date());history.replaceState({stage:'lock'},'', '#bagian-1');renderAll();
+if(!configReady){$('loginMessage').textContent='Website siap dipasang, tetapi konfigurasi Firebase belum diisi. Buka README untuk langkah pemasangan.';$('googleLogin').disabled=true;$('googleLogin').textContent='Menunggu konfigurasi Firebase';}
+else{onAuthStateChanged(auth,async user=>{currentUser=user;cloudReady=false;if(!user){$('app').classList.add('hidden');$('loginScreen').classList.remove('hidden');return;}try{$('loginMessage').textContent='Menghubungkan ruang keuangan cloud…';await loadCloud(user);$('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');sessionStorage.setItem('ruang-keuangan-open','1');history.replaceState({stage:'app',page:'home'},'', '#bagian-2/home');showPage('home');renderAll();}catch(e){$('loginMessage').textContent='Gagal memuat data cloud: '+e.message;await signOut(auth);}})}
+</script>
+</body>
+</html>
